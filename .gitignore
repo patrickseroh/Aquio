@@ -5,3 +5,5 @@ __pycache__/
 venv/
 *.sqlite
 notebook/data/
+.pytest_cache/
+backend/storage/
