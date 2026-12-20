@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+sqlmodel>=0.0.22
+pillow>=10.4
+# PyTorch CPU sudah cukup untuk inferensi (±0,5 detik per foto).
+# Di Dockerfile dipasang dari index CPU agar image lebih kecil.
+torch>=2.4
+torchvision>=0.19
