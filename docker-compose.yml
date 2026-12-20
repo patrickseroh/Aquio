@@ -6,7 +6,7 @@ services:
   backend:
     build: ./backend
     environment:
-      AQUIO_MODEL_PATH: /models/model1_v2.pt
+      AQUIO_MODEL_PATH: /models/model1_v6.pt
       AQUIO_DATA_DIR: /data
       AQUIO_CONFIDENCE_THRESHOLD: "0.6"
     volumes:

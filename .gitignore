@@ -7,3 +7,11 @@ venv/
 notebook/data/
 .pytest_cache/
 backend/storage/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/storage/
+
+model/*.pt
+notebook_structure.txt

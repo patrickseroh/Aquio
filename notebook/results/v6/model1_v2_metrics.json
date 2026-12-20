@@ -1,0 +1,143 @@
+{
+  "best_arch": "mobilenet_v2",
+  "results": {
+    "frozen_mobilenetv2_lr": {
+      "valid_macro_f1": 0.9342286193701566,
+      "accuracy": 0.9726402188782489,
+      "macro_precision": 0.9368166793796084,
+      "macro_recall": 0.9761239705864087,
+      "macro_f1": 0.9542925645539209
+    },
+    "finetune_mobilenet_v2": {
+      "valid_macro_f1": 0.930286465617606,
+      "best_epoch": 19,
+      "accuracy": 0.9630642954856361,
+      "macro_precision": 0.9229573838948839,
+      "macro_recall": 0.9532421831606731,
+      "macro_f1": 0.9368916629805039,
+      "train_minutes": 57.5
+    }
+  },
+  "per_class": {
+    "Clean": {
+      "precision": 0.9279279279279279,
+      "recall": 0.9716981132075472,
+      "f1-score": 0.9493087557603687,
+      "support": 106.0
+    },
+    "Cloudy": {
+      "precision": 0.9895833333333334,
+      "recall": 0.9693877551020408,
+      "f1-score": 0.979381443298969,
+      "support": 392.0
+    },
+    "Foam": {
+      "precision": 0.7962962962962963,
+      "recall": 0.9148936170212766,
+      "f1-score": 0.8514851485148515,
+      "support": 47.0
+    },
+    "Polluted": {
+      "precision": 0.978021978021978,
+      "recall": 0.956989247311828,
+      "f1-score": 0.967391304347826,
+      "support": 186.0
+    },
+    "accuracy": 0.9630642954856361,
+    "macro avg": {
+      "precision": 0.9229573838948839,
+      "recall": 0.9532421831606731,
+      "f1-score": 0.9368916629805039,
+      "support": 731.0
+    },
+    "weighted avg": {
+      "precision": 0.9652736537141462,
+      "recall": 0.9630642954856361,
+      "f1-score": 0.9637467010570295,
+      "support": 731.0
+    }
+  },
+  "confusion": [
+    [
+      103,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      380,
+      11,
+      1
+    ],
+    [
+      0,
+      4,
+      43,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      178
+    ]
+  ],
+  "classes": [
+    "Clean",
+    "Cloudy",
+    "Foam",
+    "Polluted"
+  ],
+  "per_source": {
+    "mendeley/Clean": {
+      "accuracy": 0.933,
+      "n": 45
+    },
+    "mendeley/Polluted": {
+      "accuracy": 0.957,
+      "n": 186
+    },
+    "rf_quality/Cloudy": {
+      "accuracy": 0.732,
+      "n": 41
+    },
+    "rf_quality/Foam": {
+      "accuracy": 0.915,
+      "n": 47
+    },
+    "rf_turbidity/Clean": {
+      "accuracy": 1.0,
+      "n": 61
+    },
+    "rf_turbidity/Cloudy": {
+      "accuracy": 0.997,
+      "n": 351
+    }
+  },
+  "bad_as_clean": 8,
+  "n_not_clean": 625,
+  "source_probe_accuracy": 1.0,
+  "source_probe_accuracy_clean": 0.9985815602836879,
+  "split_counts": {
+    "test": {
+      "Clean": 106,
+      "Cloudy": 392,
+      "Foam": 47,
+      "Polluted": 186
+    },
+    "train": {
+      "Clean": 987,
+      "Cloudy": 2575,
+      "Foam": 612,
+      "Polluted": 864
+    },
+    "valid": {
+      "Clean": 106,
+      "Cloudy": 392,
+      "Foam": 46,
+      "Polluted": 186
+    }
+  },
+  "n_groups": 2571
+}

@@ -125,9 +125,13 @@ export default function ResultView({ id }: { id: string }) {
       <p className="text-xs text-slate-500">{data.disclaimer}</p>
 
       <div className="grid grid-cols-2 gap-3">
-        <Link href="/" className="rounded-lg bg-cyan-700 py-3 text-center font-medium text-white">Periksa lagi</Link>
-        <Link href="/riwayat" className="rounded-lg border border-cyan-700 py-3 text-center font-medium text-cyan-800">Riwayat</Link>
-      </div>
+  <a href="/" className="rounded-lg bg-cyan-700 py-3 text-center font-medium text-white">
+    Periksa lagi
+  </a>
+  <Link href="/riwayat" className="rounded-lg border border-cyan-700 py-3 text-center font-medium text-cyan-800">
+    Riwayat
+  </Link>
+</div>
     </div>
   );
 }

@@ -40,19 +40,41 @@ export default function CheckForm() {
   const tdsInvalid = tdsNum !== null && (isNaN(tdsNum) || tdsNum < 0);
   const canSubmit = photo && unanswered.length === 0 && !phInvalid && !tdsInvalid && !busy;
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!photo || !canSubmit) return;
-    setBusy(true);
+  
+async function onSubmit(e: React.FormEvent) {
+  e.preventDefault();
+  if (!photo || !canSubmit) return;
+
+  setBusy(true);
+  setError(null);
+
+  try {
+    const res = await analyze({
+      image: photo,
+      answers,
+      ph: ph || undefined,
+      tds: tds || undefined,
+    });
+
+    // Reset the form before navigating to the result page.
+    setPhoto(null);
+    setPreview(null);
+    setAnswers({});
+    setPh("");
+    setTds("");
     setError(null);
-    try {
-      const res = await analyze({ image: photo, answers, ph: ph || undefined, tds: tds || undefined });
-      router.push(`/hasil/${res.id}`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menganalisis foto");
-      setBusy(false);
-    }
+    setBusy(false);
+
+    if (cameraRef.current) cameraRef.current.value = "";
+    if (galleryRef.current) galleryRef.current.value = "";
+
+    router.push(`/hasil/${res.id}`);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "Gagal menganalisis foto");
+    setBusy(false);
   }
+}
+
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">

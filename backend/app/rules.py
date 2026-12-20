@@ -78,8 +78,12 @@ def validate_answers(answers: dict) -> dict:
     return {k: v for k, v in (answers or {}).items() if k in QUESTIONS and v in QUESTIONS[k]}
 
 
+CLEAN_MIN_CONFIDENCE = 0.75
+
 def assess_visual(label: str, confidence: float, threshold: float) -> dict:
     info = VISUAL[label]
+    if label == "Clean":
+        threshold = max(threshold, CLEAN_MIN_CONFIDENCE)
     uncertain = confidence < threshold
     return {
         "label": label,
