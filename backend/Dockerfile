@@ -8,9 +8,10 @@ RUN pip install --no-cache-dir torch torchvision --index-url https://download.py
  && pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+COPY model ./model
 
-# Model dan data dipasang lewat volume (lihat docker-compose.yml)
-ENV AQUIO_MODEL_PATH=/models/model1_v2.pt \
-    AQUIO_DATA_DIR=/data
+# Default for Render. docker-compose.yml overrides these for local use.
+ENV AQUIO_MODEL_PATH=/app/model/model1_v6.pt \
+    AQUIO_DATA_DIR=/tmp/data
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
