@@ -33,15 +33,15 @@ export default function HistoryList() {
       </div>
     );
 
-  return (
-    <ul className="space-y-3">
+    return (
+    <ul className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">
       {items.map((it) => {
         const st = LEVEL_STYLE[it.overall];
         return (
-          <li key={it.id} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+          <li key={it.id} className="flex items-center gap-3 panel p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageUrl(it.id)} alt="" className="h-16 w-16 rounded-lg bg-slate-100 object-cover" />
-            <Link href={`/hasil/${it.id}`} className="flex-1">
+            <img src={imageUrl(it.id)} alt="" className="h-16 w-16 rounded-lg bg-slate-100 object-cover lg:h-20 lg:w-20" />
+            <Link href={`/hasil/${it.id}`} className="min-w-0 flex-1">
               <span className="flex items-center gap-2">
                 <span className={`h-2.5 w-2.5 rounded-full ${st.dot}`} />
                 <span className="font-medium">{it.title}</span>

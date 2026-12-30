@@ -5,7 +5,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent          # backend/
 REPO_DIR = BASE_DIR.parent                                  # Aquio/
 
-MODEL_PATH = Path(os.getenv("AQUIO_MODEL_PATH", REPO_DIR / "model" / "model1_v2.pt"))
+MODEL_PATH = Path(os.getenv("AQUIO_MODEL_PATH", REPO_DIR / "model" / "model1_v6.pt"))
 DATA_DIR = Path(os.getenv("AQUIO_DATA_DIR", BASE_DIR / "storage"))
 UPLOAD_DIR = DATA_DIR / "uploads"
 DATABASE_URL = os.getenv("AQUIO_DATABASE_URL", f"sqlite:///{(DATA_DIR / 'aquio.sqlite').as_posix()}")

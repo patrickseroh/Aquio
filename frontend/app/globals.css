@@ -1,5 +1,67 @@
 @import "tailwindcss";
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+@theme {
+  --font-sans: var(--f-body), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--f-display), var(--f-body), ui-sans-serif, system-ui, sans-serif;
+
+
+  --color-mist: #e1edf0;
+  --color-cyan-50: #eef8f9;
+  --color-cyan-100: #d5eef1;
+  --color-cyan-200: #abdde3;
+  --color-cyan-300: #76c6cf;
+  --color-cyan-400: #3ea8b5;
+  --color-cyan-500: #1f8e9c;
+  --color-cyan-600: #147583;
+  --color-cyan-700: #0f6070;
+  --color-cyan-800: #0b4b59;
+  --color-cyan-900: #08394a;
+
+  --color-slate-50: #f3f8f9;
+  --color-slate-100: #e7f0f2;
+  --color-slate-200: #d3e1e5;
+  --color-slate-300: #b9ccd2;
+  --color-slate-400: #8aa3ac;
+  --color-slate-500: #5d7882;
+  --color-slate-600: #435e69;
+  --color-slate-700: #2e4753;
+  --color-slate-900: #0c2530;
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.125rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid #1f8e9c;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-slate-200 bg-white p-5;
+  }
+}
+
+/* Laptop/PC: perkecil skala teks dan jarak. HP tetap 16px. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+
+
+@media (min-width: 1024px) {
+  body {
+    background-image: var(--ripple), var(--ripple), var(--wave);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: -200px 18%, calc(100% + 200px) 72%, 0 0;
+    background-size: 560px 560px, 560px 560px, 160px 48px;
+    background-attachment: fixed;
+  }
 }
