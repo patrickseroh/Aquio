@@ -15,7 +15,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 - Dokumentasi API interaktif: http://localhost:8000/docs
-- Model dibaca dari `../model/model1_v2.pt` (hasil `notebook/model1_v2.ipynb`). Ubah lewat `AQUIO_MODEL_PATH`.
+- Model dibaca dari `../model/model1_v6.pt` (hasil `notebook/model1_v2.ipynb`). Ubah lewat `AQUIO_MODEL_PATH`.
 - Database dan foto unggahan disimpan di `backend/storage/` (tidak masuk git).
 - Konfigurasi lain: lihat `.env.example`.
 
