@@ -31,6 +31,7 @@ Sources and licenses:
 
 ## Results
 
+PENTING!! -> NOTE: - Model 1 v1 results vary slightly between runs (75.7% to 76.0% test accuracy) because of random augmentation; the numbers in the report come from the saved run in `results/`.
 Model 1 versions. "Own photos" is our 16-photo test set from the internet (10 clear, 6 muddy), never used in training.
 
 | Version | Change | Test accuracy | Own photos | Muddy called Clean |
